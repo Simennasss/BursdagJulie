@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#f7f3ee">
+  <title>En overraskelse til deg ❤️</title>
+  <style>
+    :root { --bg:#f7f3ee; --ink:#332d29; --muted:#81766d; --accent:#a66f59; --card:#fffdfa; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100svh; display:grid; place-items:center; padding:24px;
+      background:radial-gradient(circle at 50% 15%, #fffdfa 0, var(--bg) 55%);
+      color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    main { width:min(100%,440px); text-align:center; }
+    .eyebrow { font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+    h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(2rem,8vw,2.8rem); font-weight:500; margin:14px 0 10px; }
+    p { color:var(--muted); line-height:1.6; margin:0 0 24px; }
+    .panel { background:var(--card); border:1px solid #eee6dd; border-radius:22px; padding:32px 24px; box-shadow:0 12px 35px #4633260b; overflow:hidden; }
+    button { appearance:none; border:0; cursor:pointer; font:inherit; -webkit-tap-highlight-color:transparent; }
+    button:active { transform:scale(.99); }
+    .hidden { display:none !important; }
+
+    /* Gavepakken */
+    .gift-scene { position:relative; height:205px; display:grid; place-items:center; margin:4px 0 18px; }
+    .gift-box { position:relative; width:176px; height:125px; margin-top:38px; }
+    .box-body {
+      position:absolute; bottom:0; left:0; width:100%; height:105px; border-radius:7px 7px 13px 13px;
+      background:linear-gradient(135deg,#bd866d,#a66f59); box-shadow:0 12px 20px #8b604329;
+      overflow:hidden;
+    }
+    .box-body::before { content:""; position:absolute; left:70px; top:0; width:36px; height:100%; background:#e9c9a8; }
+    .box-lid {
+      position:absolute; z-index:2; top:8px; left:-8px; width:192px; height:31px; border-radius:6px;
+      background:linear-gradient(135deg,#d4a18a,#b97e67); box-shadow:0 5px 9px #8b604329;
+      transform-origin:12% 100%; transition:transform .8s cubic-bezier(.2,.8,.2,1), top .8s;
+    }
+    .box-lid::after { content:""; position:absolute; left:84px; top:0; width:25px; height:100%; background:#e9c9a8; }
+    .bow { position:absolute; z-index:3; left:68px; top:-20px; width:40px; height:29px; }
+    .bow::before,.bow::after { content:""; position:absolute; width:22px; height:17px; border:7px solid #e9c9a8; border-radius:50% 50% 8px 50%; }
+    .bow::before { left:-1px; transform:rotate(28deg); }
+    .bow::after { right:-1px; transform:scaleX(-1) rotate(28deg); }
+    .gift-box.opened .box-lid { transform:translate(-30px,-95px) rotate(-28deg); }
+    .gift-box.opened .bow { opacity:0; transition:opacity .2s; }
+    .sparkle { position:absolute; color:#c49a70; font-size:20px; animation:twinkle 1.7s ease-in-out infinite alternate; }
+    .sparkle.one { top:22px; left:16%; } .sparkle.two { top:45px; right:15%; animation-delay:.5s; }
+    .sparkle.three { bottom:8px; right:23%; animation-delay:.9s; }
+    @keyframes twinkle { from { transform:scale(.7) rotate(-12deg); opacity:.45; } to { transform:scale(1.2) rotate(15deg); opacity:1; } }
+
+    .drag-label { font-size:.9rem; color:var(--muted); margin:2px 0 14px; }
+    .drag-track {
+      position:relative; height:58px; border-radius:999px; background:#f2e8df; border:1px solid #ead9cb;
+      touch-action:pan-y; user-select:none; overflow:hidden; display:flex; align-items:center;
+    }
+    .drag-fill { position:absolute; inset:0 auto 0 0; width:0; background:linear-gradient(90deg,#e9c9a8,#d8ad91); opacity:.75; }
+    .drag-hint { position:absolute; left:0; right:0; text-align:center; color:#8c6a58; font-size:.82rem; pointer-events:none; }
+    .drag-handle {
+      position:absolute; z-index:2; left:3px; top:3px; width:50px; height:50px; border-radius:50%;
+      display:grid; place-items:center; color:white; background:#a66f59; box-shadow:0 3px 9px #754b3b35;
+      font-size:1.35rem; cursor:grab; touch-action:none;
+    }
+    .drag-handle:active { cursor:grabbing; }
+    .drag-track.done .drag-hint { opacity:0; }
+    .small-note { font-size:.75rem; color:#a59a90; margin-top:12px; }
+
+    .choices { display:grid; gap:11px; margin-top:26px; }
+    .choice { width:100%; padding:17px 18px; border:1px solid #eee5dc; border-radius:13px; background:#fff; color:var(--ink); font-size:1.04rem; transition:background .15s,border-color .15s,transform .15s; }
+    .choice:hover { background:#f8f1eb; border-color:#d9c5b6; }
+    .result-heart { font-size:2.5rem; margin-bottom:10px; animation:heartbeat 1s ease-in-out infinite; }
+    @keyframes heartbeat { 50% { transform:scale(1.16); } }
+    .again { margin-top:20px; background:transparent; color:var(--muted); text-decoration:underline; text-underline-offset:4px; padding:8px; }
+    footer { color:#a59a90; font-size:.75rem; margin-top:22px; }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="start" class="panel">
+      <div class="eyebrow">En liten bursdagsgave</div>
+      <h1>En overraskelse til deg</h1>
+      <p>Jeg har noe til deg ❤️</p>
+
+      <div class="gift-scene" aria-hidden="true">
+        <span class="sparkle one">✦</span><span class="sparkle two">✧</span><span class="sparkle three">✦</span>
+        <div class="gift-box" id="giftBox">
+          <div class="box-body"></div>
+          <div class="box-lid"></div>
+          <div class="bow"></div>
+        </div>
+      </div>
+
+      <div class="drag-label">Dra sløyfen mot høyre for å åpne pakken</div>
+      <div class="drag-track" id="dragTrack" aria-label="Dra for å åpne pakken">
+        <div class="drag-fill" id="dragFill"></div>
+        <span class="drag-hint" id="dragHint">DRA FOR Å ÅPNE →</span>
+        <button class="drag-handle" id="dragHandle" type="button" aria-label="Dra sløyfen mot høyre">➜</button>
+      </div>
+      <div class="small-note">Et lite trekk, så venter overraskelsen ✨</div>
+    </section>
+
+    <section id="menu" class="panel hidden">
+      <div class="eyebrow">Du bestemmer</div>
+      <h1>Hvor skal vi spise?</h1>
+      <p>Velg stedet for daten vår ❤️</p>
+      <div class="choices">
+        <button class="choice" type="button" data-choice="Attrå">Attrå</button>
+        <button class="choice" type="button" data-choice="Steak">Steak</button>
+        <button class="choice" type="button" data-choice="Pieno">Pieno</button>
+        <button class="choice" type="button" data-choice="Velge selv">Velge selv</button>
+      </div>
+    </section>
+
+    <section id="result" class="panel hidden" aria-live="polite">
+      <div class="result-heart" aria-hidden="true">❤️</div>
+      <div class="eyebrow">Det er en avtale!</div>
+      <h1 id="resultTitle">Da har vi en date!</h1>
+      <p id="resultText">Gleder meg til å dra med deg.</p>
+      <button class="again" id="againButton" type="button">Velg på nytt</button>
+    </section>
+    <footer>Laget med kjærlighet ❤️</footer>
+  </main>
+
+  <script>
+    const start = document.getElementById('start');
+    const menu = document.getElementById('menu');
+    const result = document.getElementById('result');
+    const track = document.getElementById('dragTrack');
+    const handle = document.getElementById('dragHandle');
+    const fill = document.getElementById('dragFill');
+    const giftBox = document.getElementById('giftBox');
+    let dragging = false;
+    let startX = 0;
+    let handleStart = 0;
+    let progress = 0;
+    let opened = false;
+
+    function setProgress(value) {
+      const max = track.clientWidth - handle.offsetWidth - 6;
+      progress = Math.max(0, Math.min(max, value));
+      handle.style.left = `${3 + progress}px`;
+      fill.style.width = `${progress + handle.offsetWidth + 3}px`;
+      if (progress > max * .9) openGift();
+    }
+
+    function openGift() {
+      if (opened) return;
+      opened = true;
+      track.classList.add('done');
+      giftBox.classList.add('opened');
+      handle.style.left = `${track.clientWidth - handle.offsetWidth - 3}px`;
+      fill.style.width = '100%';
+      handle.textContent = '✓';
+      handle.disabled = true;
+      setTimeout(() => {
+        start.classList.add('hidden');
+        menu.classList.remove('hidden');
+        littleBurst();
+      }, 850);
+    }
+
+    handle.addEventListener('pointerdown', event => {
+      if (opened) return;
+      dragging = true;
+      startX = event.clientX;
+      handleStart = progress;
+      handle.setPointerCapture(event.pointerId);
+    });
+    handle.addEventListener('pointermove', event => {
+      if (!dragging || opened) return;
+      setProgress(handleStart + event.clientX - startX);
+    });
+    function stopDrag() { dragging = false; }
+    handle.addEventListener('pointerup', stopDrag);
+    handle.addEventListener('pointercancel', stopDrag);
+    track.addEventListener('click', event => {
+      if (opened || event.target === handle) return;
+      const rect = track.getBoundingClientRect();
+      setProgress(event.clientX - rect.left - handle.offsetWidth / 2);
+    });
+
+    document.querySelectorAll('[data-choice]').forEach(button => {
+      button.addEventListener('click', () => {
+        const choice = button.dataset.choice;
+        menu.classList.add('hidden');
+        result.classList.remove('hidden');
+        document.getElementById('resultTitle').textContent =
+          choice === 'Velge selv' ? 'Da finner vi et sted sammen!' : `${choice} it is!`;
+        document.getElementById('resultText').textContent =
+          choice === 'Velge selv'
+            ? 'Du får bestemme – jeg gleder meg til daten vår ❤️'
+            : 'Da er det bestemt. Gleder meg til å dra med deg ❤️';
+        launchConfetti();
+      });
+    });
+
+    document.getElementById('againButton').addEventListener('click', () => {
+      result.classList.add('hidden');
+      menu.classList.remove('hidden');
+    });
+
+    function littleBurst() {
+      const colors = ['#c98f76','#e8c9a8','#a9b59a','#e6b9bd'];
+      for (let i=0;i<24;i++) {
+        const bit=document.createElement('i');
+        bit.style.cssText=`position:fixed;z-index:10;top:42%;left:${35+Math.random()*30}%;width:7px;height:10px;background:${colors[i%colors.length]};border-radius:2px;pointer-events:none;animation:burst 1s ease-out forwards;--x:${(Math.random()-.5)*260}px;--y:${(Math.random()-.5)*230}px`;
+        document.body.appendChild(bit); setTimeout(()=>bit.remove(),1100);
+      }
+    }
+    function launchConfetti() {
+      const colors = ['#c98f76','#e8c9a8','#a9b59a','#e6b9bd','#d8ad62'];
+      for (let i=0;i<110;i++) {
+        const piece=document.createElement('i');
+        const size=6+Math.random()*7;
+        piece.style.cssText=`position:fixed;z-index:10;top:-15px;left:${Math.random()*100}vw;width:${size}px;height:${size*1.5}px;background:${colors[i%colors.length]};opacity:.95;border-radius:${Math.random()>.5?'50%':'2px'};pointer-events:none;transform:rotate(${Math.random()*360}deg);animation:fall ${2.2+Math.random()*1.8}s linear forwards`;
+        document.body.appendChild(piece); setTimeout(()=>piece.remove(),4300);
+      }
+    }
+    const animStyle=document.createElement('style');
+    animStyle.textContent='@keyframes fall{to{transform:translate3d(30px,105vh,0) rotate(900deg);opacity:.15}}@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}';
+    document.head.appendChild(animStyle);
+  </script>
+</body>
+</html>
